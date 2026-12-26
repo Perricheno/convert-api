@@ -15,7 +15,7 @@ curl -f -X POST http://127.0.0.1:8080/convert \
 
 On SIGTERM the API stops accepting requests and allows up to 150 seconds for active requests to finish. Configure the container runtime's stop grace period to at least 165 seconds so it does not kill active work prematurely.
 
-The container runs as a non-root user and uses a pinned, checksum-verified Linux x64 Filee release, plus LibreOffice, Pandoc, Ghostscript and Filee’s checksum-verified GPL FFmpeg build from [BtbN](https://github.com/BtbN/FFmpeg-Builds). The app does not execute uploaded scripts. Conversion of untrusted documents still involves third-party parsers: use resource limits and network isolation. The default image targets Linux x64.
+The container runs as a non-root user and uses a pinned, checksum-verified Linux x64 Filee release, plus LibreOffice, Pandoc, Ghostscript and Filee’s checksum-verified GPL FFmpeg build from [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds). The app does not execute uploaded scripts. Conversion of untrusted documents still involves third-party parsers: use resource limits and network isolation. The default image targets Linux x64.
 
 The current image pins Filee **2.5.0**. This adds upstream resource limits for
 malformed documents and archives, plus document and media conversion improvements.

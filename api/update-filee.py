@@ -36,7 +36,7 @@ def main():
     manifest = json.loads(get(f"https://raw.githubusercontent.com/KnifeLemon/Filee/v{version}/src/Filee.Engines/Infrastructure/engines.json"))
     ffmpeg = manifest["platforms"]["linux-x64"]["components"]["ffmpeg"]
     ffmpeg_url, ffmpeg_sha = ffmpeg["url"], ffmpeg["sha256"].lower()
-    if not ffmpeg_url.startswith("https://github.com/BtbN/FFmpeg-Builds/releases/download/") or not re.fullmatch(r"[a-f0-9]{64}", ffmpeg_sha):
+    if not ffmpeg_url.startswith("https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/") or not re.fullmatch(r"[a-f0-9]{64}", ffmpeg_sha):
         raise SystemExit("Unexpected FFmpeg source or checksum; review manually")
     path = Path(__file__).with_name("Dockerfile")
     text = path.read_text()
